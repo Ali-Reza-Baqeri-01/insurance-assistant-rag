@@ -1,0 +1,27 @@
+{
+  "name": "insurance-assistant-pages",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "types": "openapi-typescript http://localhost:8000/openapi.json -o src/api-types.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "openapi-typescript": "^7.13.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.5"
+  }
+}

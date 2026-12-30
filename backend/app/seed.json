@@ -1,0 +1,383 @@
+{
+  "note": "Made-up data. The company, the people, the banks and all the rules are invented, including the legal ones.",
+  "documents": [
+    {
+      "id": "insurance",
+      "name": "Insurance contract",
+      "tab": "Insurance",
+      "about": "What we pay for, and what we do not.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "insurance-v1.md",
+          "values": {
+            "4.1": {
+              "value": {
+                "customer_pays_first_cents": 20000
+              }
+            },
+            "5.1": {
+              "value": {
+                "days_to_report": 5
+              }
+            },
+            "7.1": {
+              "value": {
+                "days_to_cancel": 60
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "valid_from": "2026-10-01",
+          "file": "insurance-v2.md",
+          "changes_from": 1,
+          "values": {
+            "5.1": {
+              "value": {
+                "days_to_report": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "name": "Home and area rules",
+      "tab": "Your area",
+      "about": "How much we pay depends on where the home is.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "area.md",
+          "values": {
+            "1": {
+              "conditions": {
+                "zone": "hill"
+              },
+              "value": {
+                "pay_percent": 100
+              }
+            },
+            "2": {
+              "conditions": {
+                "zone": "river"
+              },
+              "value": {
+                "pay_percent": 80
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Identity and legal rules",
+      "tab": "Identity and law",
+      "about": "Which documents each person must show, and when.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "identity.md",
+          "values": {
+            "1": {
+              "conditions": {
+                "payment_over_cents": 100000
+              },
+              "value": {
+                "office_visit": true,
+                "papers": [
+                  "Repair invoice"
+                ]
+              }
+            },
+            "2": {
+              "conditions": {
+                "citizenship_group": "italian"
+              },
+              "value": {
+                "papers": [
+                  "Identity card",
+                  "Tax code"
+                ]
+              }
+            },
+            "3": {
+              "conditions": {
+                "citizenship_group": "other_eu"
+              },
+              "value": {
+                "papers": [
+                  "Passport",
+                  "Tax code",
+                  "Residence certificate"
+                ]
+              }
+            },
+            "7": {
+              "conditions": {
+                "citizenship_group": "other"
+              },
+              "value": {
+                "papers": [
+                  "Passport",
+                  "Tax code",
+                  "Residence permit"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security rules",
+      "tab": "Security",
+      "about": "How we protect your money and your data.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "security.md",
+          "values": {
+            "1": {
+              "value": {
+                "account_check": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "name": "Payment rules",
+      "tab": "Payments",
+      "about": "How and when the money reaches you.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "payments.md",
+          "values": {
+            "1": {
+              "conditions": {
+                "bank_group": "aurora"
+              },
+              "value": {
+                "working_days": [
+                  2,
+                  3
+                ]
+              }
+            },
+            "2": {
+              "conditions": {
+                "bank_group": "other_eu"
+              },
+              "value": {
+                "working_days": [
+                  4,
+                  5
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "claims",
+      "name": "Claims handbook",
+      "tab": "Claims",
+      "about": "What happens after damage, step by step.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "claims.md",
+          "values": {}
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "name": "Help at home guide",
+      "tab": "Help at home",
+      "about": "The emergency service in every contract.",
+      "versions": [
+        {
+          "number": 1,
+          "valid_from": "2024-01-01",
+          "file": "help.md",
+          "values": {}
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "giulia",
+      "name": "Giulia Rossi",
+      "colour": "#BFE6DF",
+      "city": "Torino",
+      "zone": "river",
+      "citizenship": "Italian",
+      "citizenship_group": "italian",
+      "bank": "Banca Aurora",
+      "bank_group": "aurora",
+      "signed": "2025-03-14",
+      "insurance_version": 1,
+      "repair_bill_cents": 200000,
+      "prices": [
+        [
+          "2025-03",
+          2400
+        ],
+        [
+          "2026-03",
+          2650
+        ]
+      ]
+    },
+    {
+      "id": "lena",
+      "name": "Lena Vogel",
+      "colour": "#CFE3FF",
+      "city": "Torino",
+      "zone": "hill",
+      "citizenship": "German",
+      "citizenship_group": "other_eu",
+      "bank": "Lindenbank",
+      "bank_group": "other_eu",
+      "signed": "2025-06-03",
+      "insurance_version": 1,
+      "repair_bill_cents": 200000,
+      "prices": [
+        [
+          "2025-06",
+          2100
+        ],
+        [
+          "2026-06",
+          2250
+        ]
+      ]
+    },
+    {
+      "id": "marco",
+      "name": "Marco Bianchi",
+      "colour": "#FFD9C7",
+      "city": "Torino",
+      "zone": "hill",
+      "citizenship": "Italian",
+      "citizenship_group": "italian",
+      "bank": "Banca Aurora",
+      "bank_group": "aurora",
+      "signed": "2026-05-20",
+      "insurance_version": 1,
+      "repair_bill_cents": 90000,
+      "prices": [
+        [
+          "2026-05",
+          1700
+        ]
+      ]
+    },
+    {
+      "id": "ana",
+      "name": "Ana Popescu",
+      "colour": "#FFE9A8",
+      "city": "Torino",
+      "zone": "river",
+      "citizenship": "Romanian",
+      "citizenship_group": "other_eu",
+      "bank": "Lindenbank",
+      "bank_group": "other_eu",
+      "signed": "2026-11-02",
+      "insurance_version": 2,
+      "repair_bill_cents": 350000,
+      "prices": [
+        [
+          "2026-11",
+          2800
+        ]
+      ]
+    }
+  ],
+  "last_invoice": "2026-12",
+  "steps": [
+    {
+      "key": "first",
+      "document": "insurance",
+      "question": "What does the customer pay first?"
+    },
+    {
+      "key": "cover",
+      "document": "area",
+      "question": "How much do we pay?"
+    },
+    {
+      "key": "visit",
+      "document": "identity",
+      "question": "Does the customer need to visit us?"
+    },
+    {
+      "key": "check",
+      "document": "security",
+      "question": "Is the bank account safe?"
+    },
+    {
+      "key": "money",
+      "document": "payments",
+      "question": "When does the money arrive?"
+    }
+  ],
+  "problems": [
+    {
+      "seed_key": "slow",
+      "question": "I found damp behind a wardrobe. Is it covered?",
+      "why": "unclear",
+      "other_customers": 6,
+      "ai_title": "Probably not",
+      "ai_text": "Slow damage, such as damp, is not covered. Your contract also excludes leaks left \"for a long time\", but it does not say how long.",
+      "rules": [
+        "insurance:2.2"
+      ],
+      "marks": [
+        "a long time"
+      ]
+    },
+    {
+      "seed_key": "bike",
+      "question": "My bike was stolen from the courtyard. Am I covered?",
+      "why": "wrong",
+      "other_customers": 4,
+      "ai_title": "Yes, you are covered",
+      "ai_text": "Bicycles kept in your building are covered, up to €800 each.",
+      "rules": [
+        "insurance:3.2"
+      ],
+      "marks": [
+        "locked part of the building"
+      ]
+    },
+    {
+      "seed_key": "rent",
+      "question": "Can I rent a room to tourists?",
+      "why": "missing",
+      "other_customers": 3,
+      "ai_title": "Not in your documents",
+      "ai_text": "I found nothing about this in your documents, so I won’t guess.",
+      "rules": [],
+      "marks": []
+    }
+  ]
+}

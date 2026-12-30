@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-ink: #16201f;
+  --color-soft: #56625f;
+  --color-line: #e4e8e7;
+  --color-edge: #87938f;
+  --color-page: #f6f7f7;
+  --color-calm: #f3f7f6;
+  --color-brand: #0b6e6e;
+
+  /* Each tone has a light background and a dark text. */
+  --color-yes: #d9efec;
+  --color-yes-ink: #0b6e6e;
+  --color-no: #fce3de;
+  --color-no-ink: #a3281c;
+  --color-limit: #fdeccf;
+  --color-limit-ink: #8a4b00;
+  --color-info: #e2eaf7;
+  --color-info-ink: #2c4a7c;
+  --color-mark: #ffe08a;
+
+  --shadow-card: 0 4px 14px rgb(20 30 30 / 0.07);
+
+  /* Below this width there is one column at a time. */
+  --breakpoint-two: 900px;
+}
+
+@layer base {
+  html, body, #app {
+    height: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-white px-4 text-sm font-bold whitespace-nowrap disabled:cursor-not-allowed disabled:border-edge disabled:text-edge;
+  }
+  .button-dark {
+    @apply bg-ink text-white disabled:bg-soft disabled:text-white;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .title {
+    @apply text-[26px] leading-tight font-extrabold tracking-tight;
+  }
+  .heading {
+    @apply text-[19px] leading-snug font-extrabold tracking-tight;
+  }
+}
+
+/* Only here, so nothing moves for people who do not want movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .dots span {
+    animation: blink 1.2s infinite both;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+  }
+}
