@@ -1,54 +1,126 @@
 # Insurance Assistant (RAG)
 
-A home insurance assistant that joins rules from several documents into one clear answer, with the source of every rule.
+Un assistente per l'assicurazione casa che unisce le regole di più documenti in una risposta chiara, con la fonte di ogni regola.
 
-> **Status: in development.** The design and the technical plan are finished, and the code is next. The images below show the design, not a running app.
+> **Stato: in sviluppo.** Progettazione e piano tecnico sono completi, il codice è il prossimo passo. Questo README descrive la prima versione dell'app e le immagini mostrano il design. L'avanzamento è nella [roadmap](#roadmap).
 
-## The problem
+![Design: il cliente riceve un piano unico, con la fonte di ogni passo](images/customer-plan.png)
 
-A customer asks: "I paid €2,000 for repairs. When do I get my money back?" The answer is spread over five documents: the contract, the area rules, the identity rules, the security rules and the payment rules. It is also different for each customer, because different rules apply to them.
+## Indice
 
-![Design: a customer gets one plan, with a source for each step](images/customer-plan.png)
+- [Il problema](#il-problema)
+- [Funzionalità](#funzionalità)
+- [Come funziona l'AI](#come-funziona-lai)
+- [Esempio di calcolo](#esempio-di-calcolo)
+- [Architettura](#architettura)
+- [Tecnologie](#tecnologie)
+- [Avvio](#avvio)
+- [Test e valutazione](#test-e-valutazione)
+- [Privacy e sicurezza](#privacy-e-sicurezza)
+- [Roadmap](#roadmap)
+- [Limiti](#limiti)
 
-## What it will do
+## Il problema
 
-- **For customers:** give one answer for their own situation, and link each step to the exact rule
-- **For admins:** connect the rules, see what each client gets, and correct answers that were wrong or unclear
-- **When the documents say nothing:** say so, and offer a person instead of guessing
+Un cliente chiede: "Ho pagato 2.000 € di riparazioni. Quando riavrò i miei soldi?" La risposta è divisa in cinque documenti: contratto, regole della zona, regole su identità e legge, regole di sicurezza e regole di pagamento. Inoltre cambia da persona a persona, perché a ognuno si applicano regole diverse.
 
-![Design: the admin changes a rule and sees the result for each client](images/connected-rules.png)
+## Funzionalità
 
-## How the AI part works
+**Per il cliente**
 
-1. **The LLM understands the question,** such as money back or "is this covered?".
-2. **For money questions, code does the work.** It picks the rules that fit the customer and calculates the amount. The AI never does the maths.
-3. **For coverage questions, RAG finds the rules.** It searches by meaning and by words, only in the contract version that applies to that customer.
-4. **The LLM answers using only the rules found.**
-5. **Code checks the answer.** Every rule must be one that was found, every quote must match word for word, and every number must be in the rules.
+- Una risposta unica, adatta alla sua situazione
+- Ogni passo è collegato alla regola esatta da cui proviene
+- Se i documenti non dicono nulla, l'app lo dichiara e propone di parlare con una persona
 
-When a person corrects an answer, similar questions will use the correction.
+**Per l'amministratore**
 
-## Planned stack
+- Collega le regole dei diversi documenti
+- Vede subito che cosa cambia per ogni cliente quando modifica una regola
+- Corregge le risposte sbagliate o poco chiare
 
-Python, FastAPI, PostgreSQL with pgvector, React, TypeScript, Docker and an LLM API
+![Design: l'amministratore modifica una regola e vede il risultato per ogni cliente](images/connected-rules.png)
+
+## Come funziona l'AI
+
+1. **L'LLM capisce la domanda:** per esempio una richiesta di rimborso, oppure "questo danno è coperto?".
+2. **Per i rimborsi lavora il codice.** Sceglie le regole adatte al cliente e calcola l'importo. L'AI non fa mai i conti.
+3. **Per le domande sulla copertura, la RAG trova le regole.** Cerca per significato e per parole, solo nella versione del contratto valida per quel cliente.
+4. **L'LLM risponde usando solo le regole trovate.**
+5. **Il codice controlla la risposta.** Ogni regola deve essere tra quelle trovate, ogni citazione deve essere identica al testo e ogni numero deve comparire nelle regole.
+
+Se il controllo fallisce due volte, l'app propone di parlare con una persona. Le correzioni approvate vengono usate per le domande simili.
+
+## Esempio di calcolo
+
+| Voce | Importo |
+|---|---|
+| Riparazione | 2.000 € |
+| Quota a carico del cliente | − 200 € |
+| Percentuale rimborsata nella zona del fiume | 80% |
+| **Rimborso** | **1.440 €** |
+
+Un cliente con la stessa spesa, ma nella zona collinare, riceve 1.800 €. Tutte le regole dell'esempio sono inventate.
+
+## Architettura
+
+```
+Interfaccia web (React)
+        |
+API (FastAPI)  ->  scelta delle regole e calcoli  ->  PostgreSQL
+        |                                               |
+Servizio LLM   <-   regole trovate (RAG)   <-   pgvector + ricerca testuale
+```
+
+Ogni regola è salvata come un testo separato: i documenti non vengono tagliati a lunghezza fissa.
+
+## Tecnologie
+
+| Parte | Tecnologie |
+|---|---|
+| Backend | Python, FastAPI, SQLAlchemy, Pydantic |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Database e ricerca | PostgreSQL con pgvector e ricerca testuale |
+| AI | API di un LLM, embedding, RAG |
+| Strumenti | Docker Compose, pytest |
+
+## Avvio
+
+Il codice non è ancora disponibile. Con la prima versione, un solo comando di Docker Compose avvierà database, backend e interfaccia. Le istruzioni saranno aggiunte qui.
+
+## Test e valutazione
+
+- **Test automatici** su calcoli e regole, con un'AI simulata
+- **Valutazione dell'AI** su almeno 40 domande inventate: la stessa domanda per clienti diversi, errori di scrittura, domande in italiano, domande senza risposta nei documenti e tentativi di ingannare l'AI
+- **Confronto** tra la sola ricerca per significato e la ricerca combinata
+
+I risultati saranno pubblicati qui, con la data e il modello usato.
+
+## Privacy e sicurezza
+
+- Un cliente può leggere solo i propri dati: il controllo è nel backend, non solo nell'interfaccia.
+- All'AI arrivano solo i dati personali necessari per la domanda.
+- Domande e documenti sono trattati come testo non affidabile.
+- L'AI non approva e non rifiuta mai una richiesta di rimborso: decide una persona.
 
 ## Roadmap
 
-- [x] Design and technical plan
-- [ ] Project setup with Docker
-- [ ] Documents, and the rules that apply to each customer
-- [ ] Plan calculation, with tests
-- [ ] Admin pages for clients and connected rules
-- [ ] Chat that understands the question
-- [ ] Document search and answers with sources
-- [ ] Corrections by a person
-- [ ] Evaluation on at least 40 test questions, with the score published here
-- [ ] Online demo
+- [x] Design e piano tecnico
+- [ ] Configurazione del progetto con Docker
+- [ ] Documenti e regole valide per ogni cliente
+- [ ] Calcolo del piano, con i test
+- [ ] Pagine per l'amministratore: clienti e regole collegate
+- [ ] Chat che capisce la domanda
+- [ ] Ricerca nei documenti e risposte con le fonti
+- [ ] Correzioni fatte da una persona
+- [ ] Valutazione con risultati pubblicati
+- [ ] Demo online
 
-## Limits
+Il piano di lavoro, in inglese, è in [PLAN.md](PLAN.md).
 
-The company, the clients and all the rules are made up, including the legal ones. This is not insurance or legal advice. The first version has no login and no PDF upload.
+## Limiti
 
-## Author
+L'azienda, i clienti e tutte le regole sono inventati, comprese quelle legali. L'app non fornisce consulenza assicurativa o legale. La prima versione non ha login e non permette di caricare PDF.
 
-Ali Reza Baqeri · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
+## Autore
+
+**Ali Reza Baqeri** · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
